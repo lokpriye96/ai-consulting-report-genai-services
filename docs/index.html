@@ -47,5 +47,23 @@ footer{color:var(--muted);font-size:13px;padding:24px;border-top:1px solid #D6D6
 <figure id="s13"><img src="slides/slide-13.png" alt="Slide 13: Appendix: sources" loading="lazy"><figcaption>13. Appendix: sources</figcaption></figure>
 </main>
 <footer class="wrap">© 2026 Utkarsh Saxena · Licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: share unchanged with credit; no commercial use or changes without permission. · November 2026 · Independent portfolio case on public data; not affiliated with or endorsed by TCS; not investment advice. Built with AI assistance: see the README for method, sources, limitations and how it was built.</footer>
+<script>
+/* Visitor insights for GoatCounter: anonymous, no personal data. Each event counts once per visit. */
+(function () {
+  const P = 'P3 Consulting report', sent = new Set();
+  function track(name) {
+    if (sent.has(name)) return; sent.add(name);
+    const go = () => { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({path: P + ' · ' + name, title: name, event: true}); return true; } return false; };
+    if (!go()) { let n = 0; const t = setInterval(() => { if (go() || ++n > 20) clearInterval(t); }, 500); }
+  }
+  window.track = track;
+  let secs = 0;
+  setInterval(() => { if (document.visibilityState !== 'visible') return; secs += 5;
+    if (secs === 30) track('Engaged 30s+'); if (secs === 120) track('Engaged 2 min+'); if (secs === 300) track('Engaged 5 min+'); }, 5000);
+  addEventListener('scroll', () => { const h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > .9) track('Scrolled to the end'); }, {passive: true});
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="http"]'); if (!a || a.host === location.host) return;
+    track('Opened link · ' + a.host.replace(/^www\./, '')); }, true);
+})();
+</script>
 <script data-goatcounter="https://utkarsh-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
