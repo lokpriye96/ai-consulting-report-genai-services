@@ -107,7 +107,7 @@ pres.addSection({ title: "Introduction" });
   const kpis = [
     [`$${T.ai_runrate_bn.toFixed(1)} bn`, `AI revenue run-rate, up ${T.ai_3q_growth_pct}% in three quarters`, HEX.teal],
     [sg(T.core_growth_pct), `a year: the $${T.core_runrate_bn.toFixed(1)} bn non-AI core is shrinking`, HEX.red],
-    [`+${T.yoy_usd_pct}%`, `growth vs ${M.gartner_it_services_growth_pct}% market forecast (different bases): TCS trails the market`, HEX.red],
+    [`+${T.yoy_usd_pct}%`, `growth vs ${M.gartner_it_services_growth_pct}% for the market (different bases): TCS trails`, HEX.red],
     [`~${D.ai_needed_flat_pct}%`, "a year of AI growth needed just to keep revenue flat", HEX.red],
   ];
   const kw = 2.925, kg = 0.2;
@@ -274,17 +274,18 @@ pres.addSection({ title: "Situation and complication" });
     tb(s, src, { x: x + 0.2, y: y + 1.8, w: 2.6, h: 0.28, fontSize: 10, color: C.accent5 });
   });
   const firms = Object.keys(P);
-  const series = [{ name: "X", values: firms.map(k => P[k].p1_events) }, { name: "Revenue growth YoY cc %", values: firms.map(k => P[k].yoy_cc_pct), labels: firms.map(k => k) }];
+  const series = [{ name: "X", values: firms.map(k => P[k].p1_events) }, { name: "Revenue growth YoY cc %", values: firms.map(k => P[k].yoy_cc_pct), labels: firms.map(k => { const tw = firms.filter(j => j !== k && P[j].p1_events === P[k].p1_events && Math.abs(P[j].yoy_cc_pct - P[k].yoy_cc_pct) < 1); if (!tw.length) return k; return P[k].yoy_cc_pct > P[tw[0]].yoy_cc_pct ? [k, ...tw].join(" / ") : ""; }) }];
+  const evs = firms.map(k => P[k].p1_events), xMin = Math.min(...evs) - 2, xMax = Math.max(...evs) + 1;
   s.addChart(pres.charts.SCATTER, series, Object.assign(chartBase(), {
     x: 7.1, y: 1.65, w: 5.7, h: 4.55, chartColors: [HEX.teal], lineSize: 0, lineDataSymbol: "circle", lineDataSymbolSize: 10,
     showTitle: true, title: `Project 1 AI announcements vs growth (Spearman ρ = ${mn(M.spearman_events_vs_growth)})`,
     showLabel: true, dataLabelFormatScatter: "custom", dataLabelPosition: "t", dataLabelFontSize: 10,
-    valAxisMinVal: 0, valAxisMaxVal: 13, valAxisMajorUnit: 2, catAxisMinVal: 6, catAxisMaxVal: 13, catAxisMajorUnit: 1,
+    valAxisMinVal: 0, valAxisMaxVal: 13, valAxisMajorUnit: 2, catAxisMinVal: xMin, catAxisMaxVal: xMax, catAxisMajorUnit: 1,
     showValAxisTitle: true, valAxisTitle: "Revenue growth YoY, constant currency %", valAxisTitleFontSize: 10, valAxisTitleColor: HEX.grey, valAxisTitleFontFace: FONT,
     showCatAxisTitle: true, catAxisTitle: "Verified AI announcements per firm, Jun 2025 – Nov 2026", catAxisTitleFontSize: 10, catAxisTitleColor: HEX.grey, catAxisTitleFontFace: FONT,
     catAxisLabelFontSize: 10, catGridLine: { style: "none" },
   }));
-  tb(s, "HCLTech and Cognizant (12 each) announced most; HCLTech, TCS and Wipro grew under 3%", { x: 7.1, y: 6.22, w: 5.7, h: 0.35, fontSize: 12, italic: true, color: C.accent5 });
+  tb(s, "Cognizant (16), TCS (15) and HCLTech (13) announced most; all three grew under 5%", { x: 7.1, y: 6.22, w: 5.7, h: 0.35, fontSize: 12, italic: true, color: C.accent5 });
   source(s, "N1 Outsource Accelerator reporting Reuters (28 Aug 2026); N2 HFS Research (30 Jun 2026); N3 Let's Data Science reporting Moneycontrol/Everest Group (27 Oct 2026); Project 2 sql/05_momentum_vs_money.sql. Eight firms only: directional, not proof.");
 }
 
@@ -522,7 +523,7 @@ pres.addSection({ title: "Appendix" });
     { text: "Built with AI assistance (disclosed in the README); the author set the question, checked every figure and owns the conclusions", options: { bullet: true } },
   ], { x: 0.5, y: 1.95, w: 4.0, h: 4.5, fontSize: 12, paraSpaceAfter: 4 });
   const src = [
-    ["P1", "AI-Powered CI Tracker: github.com/lokpriye96/ai-ci-tracker (80 events, verified against source)"],
+    ["P1", "AI-Powered CI Tracker: github.com/lokpriye96/ai-ci-tracker (92 events, verified against source)"],
     ["P2", "GenAI Services Market Analytics: github.com/lokpriye96/genai-services-market-analytics (inputs used: TCS Q3 FY26–Q2 FY27 releases; Gartner IT services spending, 2026)"],
     ["N1", "Outsource Accelerator reporting Reuters, 28 Aug 2026: outcome pricing at TCS; 25–30% client ask"],
     ["N2", "HFS Research, 30 Jun 2026: contracts renegotiated within 24 months"],

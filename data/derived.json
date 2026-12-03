@@ -35,7 +35,7 @@
     "headcount_yoy_pct": 0.8,
     "share_of_gartner_pct": 1.64,
     "share_of_eight_pct": 14.71,
-    "p1_events": 11,
+    "p1_events": 15,
     "p1_partnerships": 6,
     "p1_frontier_labs": "OpenAI,Mistral,Anthropic",
     "p1_frontier_lab_events": 3,
@@ -119,7 +119,7 @@
       "core_growth_pct": 4.7,
       "ai_growth_pct": 200.0,
       "yoy_cc_pct": 7.0,
-      "p1_events": 8,
+      "p1_events": 9,
       "book_to_bill": 1.19,
       "rev_per_employee_k": 91.8
     },
@@ -127,7 +127,7 @@
       "core_growth_pct": -3.6,
       "ai_growth_pct": 106.4,
       "yoy_cc_pct": 2.8,
-      "p1_events": 11,
+      "p1_events": 15,
       "book_to_bill": 1.26,
       "rev_per_employee_k": 51.1
     },
@@ -143,7 +143,7 @@
       "core_growth_pct": null,
       "ai_growth_pct": null,
       "yoy_cc_pct": 4.8,
-      "p1_events": 12,
+      "p1_events": 16,
       "book_to_bill": 1.27,
       "rev_per_employee_k": 63.0
     },
@@ -159,7 +159,7 @@
       "core_growth_pct": -0.5,
       "ai_growth_pct": 78.0,
       "yoy_cc_pct": 2.6,
-      "p1_events": 12,
+      "p1_events": 13,
       "book_to_bill": 0.88,
       "rev_per_employee_k": 64.7
     },
@@ -175,7 +175,7 @@
       "core_growth_pct": null,
       "ai_growth_pct": null,
       "yoy_cc_pct": 7.2,
-      "p1_events": 7,
+      "p1_events": 9,
       "book_to_bill": 0.6,
       "rev_per_employee_k": 44.5
     }
@@ -184,7 +184,7 @@
   "market": {
     "eight_yoy_usd_pct": 5.1,
     "gartner_it_services_growth_pct": 8.7,
-    "spearman_events_vs_growth": -0.57,
+    "spearman_events_vs_growth": -0.51,
     "spearman_ai_vs_growth": -0.05,
     "pool_mid_bn": 15.8,
     "eight_revenue_bn": 207.8
@@ -201,8 +201,8 @@
     "cognizant_gemini_staff": 18000
   },
   "p1": {
-    "events_total": 80,
-    "events_verified": 80,
-    "tcs_verified": 11
+    "events_total": 92,
+    "events_verified": 92,
+    "tcs_verified": 15
   }
 }
