@@ -143,7 +143,8 @@ out = {
         "cognizant_openai_staff": 25000,  # Project 1 event CTS-009 headline: 25,000+ staff
         "cognizant_gemini_staff": 18000,  # Project 1 event CTS-008 headline: 18,000-strong group
     },
-    "p1": {"events_total": len(p1), "events_verified": len(p1_verified), "tcs_verified": len(p1_tcs)},
+    "p1": {"events_total": len(p1), "events_verified": len(p1_verified), "tcs_verified": len(p1_tcs),
+           "window_end": __import__("datetime").datetime.strptime(max(r["event_date"] for r in p1_verified)[:7], "%Y-%m").strftime("%b %Y")},
 }
 
 (ROOT / "data" / "derived.json").write_text(json.dumps(out, indent=2))
