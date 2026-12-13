@@ -19,7 +19,7 @@ Project 3 of 3 in a linked series:
 1. **The AI line is the wrong scoreboard:** 1 pt of core growth is worth ~9 pts of AI growth.
 2. **Deflation is hiding in the order book:** book-to-bill ranks #2 of 8 but growth ranks #5, so TCS is likely winning volume at lower prices (a hypothesis to test on renewal pricing).
 3. **Scale has turned from moat to liability:** at TCS's headcount, every $1k of revenue per employee it keeps rather than passes on is worth ~$0.6 bn.
-4. **Breadth is not a strategy:** second-most AI announcements (15, behind Cognizant at 16), yet growth ranks #5 of 8.
+4. **Breadth is not a strategy:** the most AI announcements of the eight (18), yet growth ranks #5 of 8.
 
 ---
 

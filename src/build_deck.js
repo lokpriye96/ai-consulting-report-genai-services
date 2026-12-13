@@ -274,17 +274,27 @@ pres.addSection({ title: "Situation and complication" });
     tb(s, src, { x: x + 0.2, y: y + 1.8, w: 2.6, h: 0.28, fontSize: 10, color: C.accent5 });
   });
   const firms = Object.keys(P);
-  const series = [{ name: "X", values: firms.map(k => P[k].p1_events) }, { name: "Revenue growth YoY cc %", values: firms.map(k => P[k].yoy_cc_pct), labels: firms.map(k => { const tw = firms.filter(j => j !== k && Math.abs(P[j].p1_events - P[k].p1_events) <= 1 && Math.abs(P[j].yoy_cc_pct - P[k].yoy_cc_pct) < 1); if (!tw.length) return k; return P[k].yoy_cc_pct > P[tw[0]].yoy_cc_pct ? [k, ...tw].join(" / ") : ""; }) }];
+  // Firms whose dots sit close together get their own labels to the left / right of the dot (text boxes);
+  // every other firm keeps the chart's own label above its dot.
+  const near = (a, b) => Math.abs(P[a].p1_events - P[b].p1_events) <= 1 && Math.abs(P[a].yoy_cc_pct - P[b].yoy_cc_pct) < 1;
+  const pairs = firms.filter(k => firms.some(j => j !== k && near(j, k)));
+  const series = [{ name: "X", values: firms.map(k => P[k].p1_events) }, { name: "Revenue growth YoY cc %", values: firms.map(k => P[k].yoy_cc_pct), labels: firms.map(k => pairs.includes(k) ? "" : k) }];
   const evs = firms.map(k => P[k].p1_events), xMin = Math.min(...evs) - 2, xMax = Math.max(...evs) + 1;
+  const CH = { x: 7.1, y: 1.65, w: 5.7, h: 4.55 }, PL = { x: 0.12, y: 0.13, w: 0.84, h: 0.68 }, Y_MAX = 13;
   s.addChart(pres.charts.SCATTER, series, Object.assign(chartBase(), {
-    x: 7.1, y: 1.65, w: 5.7, h: 4.55, chartColors: [HEX.teal], lineSize: 0, lineDataSymbol: "circle", lineDataSymbolSize: 10,
+    x: CH.x, y: CH.y, w: CH.w, h: CH.h, layout: PL, chartColors: [HEX.teal], lineSize: 0, lineDataSymbol: "circle", lineDataSymbolSize: 10,
     showTitle: true, title: `Project 1 AI announcements vs growth (Spearman ρ = ${mn(M.spearman_events_vs_growth)})`,
     showLabel: true, dataLabelFormatScatter: "custom", dataLabelPosition: "t", dataLabelFontSize: 10,
-    valAxisMinVal: 0, valAxisMaxVal: 13, valAxisMajorUnit: 2, catAxisMinVal: xMin, catAxisMaxVal: xMax, catAxisMajorUnit: 1,
+    valAxisMinVal: 0, valAxisMaxVal: Y_MAX, valAxisMajorUnit: 2, catAxisMinVal: xMin, catAxisMaxVal: xMax, catAxisMajorUnit: 1,
     showValAxisTitle: true, valAxisTitle: "Revenue growth YoY, constant currency %", valAxisTitleFontSize: 10, valAxisTitleColor: HEX.grey, valAxisTitleFontFace: FONT,
     showCatAxisTitle: true, catAxisTitle: `Verified AI announcements per firm, Jun 2025 – ${D.p1.window_end}`, catAxisTitleFontSize: 10, catAxisTitleColor: HEX.grey, catAxisTitleFontFace: FONT,
     catAxisLabelFontSize: 10, catGridLine: { style: "none" },
   }));
+  const px = v => CH.x + CH.w * (PL.x + PL.w * (v - xMin) / (xMax - xMin)), py = v => CH.y + CH.h * (PL.y + PL.h * (1 - v / Y_MAX));
+  pairs.sort((a, b) => P[a].p1_events - P[b].p1_events || P[b].yoy_cc_pct - P[a].yoy_cc_pct).forEach((k, i) => {
+    const left = i % 2 === 0, cx = px(P[k].p1_events), cy = py(P[k].yoy_cc_pct), w = 1.4;
+    tb(s, k, { x: left ? cx - 0.12 - w : cx + 0.12, y: cy - 0.13, w, h: 0.26, fontSize: 10, fontFace: FONT, align: left ? "right" : "left", valign: "middle", color: C.text1, objectName: "label-" + k });
+  });
   const srt = [...firms].sort((a, b) => P[b].p1_events - P[a].p1_events), cut = P[srt[2]].p1_events, top = srt.filter(k => P[k].p1_events >= cut);
   const maxG = Math.max(...top.map(k => P[k].yoy_cc_pct));
   const nW = ["", "one", "two", "three", "four", "five"][top.length] || String(top.length), least = srt[srt.length - 1];
