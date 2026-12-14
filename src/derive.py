@@ -147,5 +147,25 @@ out = {
            "window_end": __import__("datetime").datetime.strptime(max(r["event_date"] for r in p1_verified)[:7], "%Y-%m").strftime("%b %Y")},
 }
 
-(ROOT / "data" / "derived.json").write_text(json.dumps(out, indent=2))
+# --- README figures (written by src/sync_text.py; checked by tests/test_consistency.py) ---
+snap = json.loads((IN / "p1_snapshot.json").read_text())
+_d = __import__("datetime").date.fromisoformat(snap["as_of"])
+_ev = {k: int(mom[k]["p1_events"]) for k in FIRMS}
+_rank = 1 + sum(1 for k in FIRMS if _ev[k] > _ev["TCS"])
+_joint = sum(1 for k in FIRMS if _ev[k] == _ev["TCS"]) > 1
+_ord = {1: "the most", 2: "the second-most", 3: "the third-most", 4: "the fourth-most"}.get(_rank, f"the {_rank}th-most")
+_neg = lambda x: f"{x:.2f}".replace("-", "\u2212")
+out["readme"] = {
+    "p1_events": str(len(p1_verified)),
+    "p1_as_of": f"{_d.day} {_d:%b %Y}",
+    "rho_events_growth": _neg(stats["spearman_p1_events_vs_growth"]),
+    "p_events_growth": f"{stats['p_value_p1_events_vs_growth']:.2f}",
+    "rho_ai_growth": _neg(stats["spearman_ai_intensity_vs_growth_all8"]),
+    "tcs_events_rank": ("joint " if _joint else "") + _ord + " AI announcements of the eight",
+    "tcs_events": str(_ev["TCS"]),
+    "tcs_growth_rank": f"#{out['ceo']['growth_rank_cc']}",
+}
+assert snap["events_verified"] == len(p1_verified), "p1_snapshot.json does not match p1_ci_events.csv: run src/sync_inputs.py"
+
+(ROOT / "data" / "derived.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
 print(json.dumps(out, indent=2))
