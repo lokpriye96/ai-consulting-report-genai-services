@@ -105,7 +105,8 @@ npm install pptxgenjs     # Node 18+
   4. Consistency checks on every build (`tests/test_consistency.py`): figures that change with Project 1 are written into this README from the data (never typed), and the build fails if the README, deck, PDF or slide images quote a figure the data does not support, if the web slide images are older than the PDF, if a chart label is missing or doubled, or if the inputs differ from Project 2.
   5. A live check (`tools/check_live.py`, run on GitHub after each publish and daily) confirms the published site serves exactly the files in `docs/`.
   6. Every new fact carries a source ID (N1–N8) on the slide and a URL in `data/new_sources.csv`.
-  7. Each slide was checked visually after rendering.
+  7. A layout check of the web page (`tests/check_layout.py`) at five screen widths, light and dark, with the usual and a wide fallback font, fails the build on cut-off text, a broken image or a link to a missing file.
+  8. Each slide was checked visually after rendering.
 - **Independence.** Independent portfolio project on public data. Not affiliated with or endorsed by TCS or any company named. Not investment advice.
 
 ## Repository layout
