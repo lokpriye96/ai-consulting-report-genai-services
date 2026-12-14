@@ -212,7 +212,7 @@ pres.addSection({ title: "Situation and complication" });
     [`${T.ai_share_pct}%`, "of revenue is AI", `$${T.ai_runrate_bn.toFixed(1)} bn of a $${T.revenue_runrate_bn.toFixed(1)} bn run-rate`, HEX.teal],
     [`+${T.ai_3q_growth_pct}%`, "AI growth in three quarters", "Q3 FY26 to Q2 FY27", HEX.teal],
     [T.book_to_bill.toFixed(2), "book-to-bill", `TCV $${T.tcv_q_bn} bn in the quarter; book-to-bill ranks second of the eight`, HEX.teal],
-    [String(T.p1_events), "verified AI announcements", `Project 1; widest frontier-lab bench: ${T.p1_frontier_labs.split(",").join(", ")}`, HEX.teal],
+    [String(T.p1_events), "verified AI announcements", `Project 1; frontier labs: ${T.p1_frontier_labs.split(",").join(", ")} (${T.p1_bench_short})`, HEX.teal],
   ];
   stats.forEach(([big, lab, sub, col], i) => {
     const y = 1.65 + i * 1.2;
@@ -385,7 +385,7 @@ const DETAIL = [
     r: RECS[1],
     rationale: [
       `Project 1 announcement counts correlate ${mn(M.spearman_events_vs_growth)} with growth (n=8, not significant)`,
-      `Widest bench (${T.p1_frontier_lab_events} frontier labs, ${T.p1_partnerships} partnerships), yet slowest grower of the four largest firms`,
+      `${T.p1_bench.charAt(0).toUpperCase() + T.p1_bench.slice(1)} and ${T.p1_partnerships} partnerships, yet slowest grower of the four largest firms`,
       `Rivals sell capacity: Cognizant has committed ${(D.deals.cognizant_openai_staff / 1000).toFixed(0)},000+ staff to OpenAI, ${(D.deals.cognizant_gemini_staff / 1000).toFixed(0)},000 to Gemini`,
     ],
     kpis: [

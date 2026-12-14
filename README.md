@@ -49,7 +49,7 @@ Project 3 of 3 in a linked series:
 | # | Move | Rationale | KPIs to track | Main risk |
 |---|---|---|---|---|
 | 1 | **Lead the re-pricing:** move the application and infrastructure annuity book to outcome pricing before clients force it | Core −3.6%/yr is the biggest drag; ~80% of TCS's finance, HR and BPO contracts already run on outcomes (N1) | Core growth −3.6%/yr → ≥ 0% in 24 months; share of outcome-priced revenue; renewal price change; EBIT margin vs 25%+ target | TCS takes delivery risk |
-| 2 | **Turn alliances into certified capacity:** 2–3 platforms, named certified teams | Announcements do not predict growth (ρ = <!--f:rho_events_growth-->−0.45<!--/f-->, n=8, not significant); widest bench, slowest of the four largest firms | Certified practitioners per platform; AI bookings and win rate per alliance | Model leadership shifts |
+| 2 | **Turn alliances into certified capacity:** 2–3 platforms, named certified teams | Announcements do not predict growth (ρ = <!--f:rho_events_growth-->−0.45<!--/f-->, n=8, not significant); <!--f:tcs_bench-->joint-widest frontier-lab bench<!--/f-->, yet slowest of the four largest firms | Certified practitioners per platform; AI bookings and win rate per alliance | Model leadership shifts |
 | 3 | **Win share, not just deals:** AI-led operations, GCC takeovers, scale M&A | Book-to-bill 1.26 but growth 2.4% vs market 8.7%; Capgemini bought scale (WNS, $3.3 bn) | Share of Gartner IT services (1.64% today); TCV-to-growth conversion; GCC takeovers | Integration, margin dilution |
 | 4 | **Manage “net-new AI”:** run and report on core growth, AI bookings, revenue per employee | AI share does not predict growth (ρ = <!--f:rho_ai_growth-->−0.05<!--/f-->, n=8, not significant; five AI shares are estimates); revenue per employee $51.1k vs peer median $63.0k (seven peers, excluding TCS) | Core growth disclosed quarterly; AI share of bookings; revenue per employee | Disclosure exposes the decline |
 
@@ -63,7 +63,7 @@ New public sources (N1–N8) ─────────────▶ data/new
 ```
 
 - **No hand-typed numbers in the deck.** `src/build_deck.js` reads only `data/derived.json` and the cited new-source facts. `tests/test_derived.py` pins the headline numbers.
-- **Inputs:** Project 2 SQL results, analysis files and TCS AI disclosures; Project 1's <!--f:p1_events-->105<!--/f-->-event database (<!--f:p1_as_of-->13 Dec 2026<!--/f-->) (verified against source). Basis: latest quarter = calendar Q3 2026 (TCS Q2 FY27); run-rate = quarter × 4; USD.
+- **Inputs:** Project 2 SQL results, analysis files and TCS AI disclosures; Project 1's <!--f:p1_events-->105<!--/f-->-event database (<!--f:p1_as_of-->14 Dec 2026<!--/f-->) (verified against source). Basis: latest quarter = calendar Q3 2026 (TCS Q2 FY27); run-rate = quarter × 4; USD.
 - **Derived arithmetic:** TCS core = revenue − AI. One-year growth = (AI × AI growth + core × core growth) ÷ total.
 - **New sources (N1–N8),** all public, listed with URLs in [`data/new_sources.csv`](data/new_sources.csv): Reuters (via Outsource Accelerator) on outcome pricing, HFS Research on renegotiation, Everest Group (via Let's Data Science/Moneycontrol) on deflation, JM Financial (via Business Today) and Business Standard on TCS management views, Tata Group, Inc42 and People Matters on HyperVault.
 - **Native PowerPoint charts and tables,** so every chart can be edited in PowerPoint.

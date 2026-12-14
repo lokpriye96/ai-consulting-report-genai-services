@@ -147,6 +147,20 @@ out = {
            "window_end": __import__("datetime").datetime.strptime(max(r["event_date"] for r in p1_verified)[:7], "%Y-%m").strftime("%b %Y")},
 }
 
+# --- Frontier-lab bench (data-driven so a new P1 event can never leave "widest" stale) ---
+_labs = {k: [x for x in str(mom[k]["frontier_labs"]).split(",") if x and x != "-"] for k in FIRMS}
+_maxl = max(len(v) for v in _labs.values())
+_lead = [k for k in FIRMS if len(_labs[k]) == _maxl and k != "TCS"]
+if len(_labs["TCS"]) == _maxl:
+    _bench = ("joint-widest frontier-lab bench" + (f" (with {' and '.join(_lead)})" if _lead else "")) if _lead else "widest frontier-lab bench"
+else:
+    _bench = f"frontier-lab bench of {len(_labs['TCS'])} (widest: {', '.join(k for k in FIRMS if len(_labs[k]) == _maxl)})"
+out["tcs"]["p1_frontier_lab_count"] = len(_labs["TCS"])
+out["tcs"]["p1_bench"] = _bench
+out["tcs"]["p1_bench_short"] = (("joint-most, with " + " and ".join(_lead)) if _lead else "the most") if len(_labs["TCS"]) == _maxl else f"most is {_maxl}"
+_top4 = sorted(FIRMS, key=lambda k: int(share[k]["size_rank"]))[:4]
+assert min(_top4, key=lambda k: float(share[k]["yoy_cc_pct"])) == "TCS", "TCS is no longer the slowest of the four largest firms: reword slide 9 and README line 52"
+
 # --- README figures (written by src/sync_text.py; checked by tests/test_consistency.py) ---
 snap = json.loads((IN / "p1_snapshot.json").read_text())
 _d = __import__("datetime").date.fromisoformat(snap["as_of"])
@@ -164,6 +178,7 @@ out["readme"] = {
     "tcs_events_rank": ("joint " if _joint else "") + _ord + " AI announcements of the eight",
     "tcs_events": str(_ev["TCS"]),
     "tcs_growth_rank": f"#{out['ceo']['growth_rank_cc']}",
+    "tcs_bench": _bench.split(" (")[0],
 }
 assert snap["events_verified"] == len(p1_verified), "p1_snapshot.json does not match p1_ci_events.csv: run src/sync_inputs.py"
 

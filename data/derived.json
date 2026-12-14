@@ -39,7 +39,10 @@
     "p1_partnerships": 7,
     "p1_frontier_labs": "OpenAI,Mistral,Anthropic",
     "p1_frontier_lab_events": 3,
-    "largest_acq_usd_m": 700.0
+    "largest_acq_usd_m": 700.0,
+    "p1_frontier_lab_count": 3,
+    "p1_bench": "joint-widest frontier-lab bench (with Accenture)",
+    "p1_bench_short": "joint-most, with Accenture"
   },
   "ai_needed_flat_pct": 32,
   "ai_needed_for_8pct": [
@@ -208,12 +211,13 @@
   },
   "readme": {
     "p1_events": "105",
-    "p1_as_of": "13 Dec 2026",
+    "p1_as_of": "14 Dec 2026",
     "rho_events_growth": "−0.45",
     "p_events_growth": "0.27",
     "rho_ai_growth": "−0.05",
     "tcs_events_rank": "the most AI announcements of the eight",
     "tcs_events": "18",
-    "tcs_growth_rank": "#5"
+    "tcs_growth_rank": "#5",
+    "tcs_bench": "joint-widest frontier-lab bench"
   }
 }
