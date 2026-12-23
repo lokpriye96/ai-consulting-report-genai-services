@@ -23,7 +23,7 @@ def by_company(name):
 
 share = by_company("01_market_share.csv")
 pool = by_company("02_ai_pool.csv")
-core = by_company("03_core_vs_ai.csv")
+trad = by_company("03_non_ai_vs_ai.csv")
 prod = by_company("04_productivity.csv")
 mom = by_company("05_momentum_vs_money.csv")
 score = by_company("06_scorecard.csv")
@@ -36,29 +36,29 @@ FIRMS = ["Accenture", "TCS", "Capgemini", "Cognizant", "Infosys", "HCLTech", "Wi
 f = float
 
 # --- TCS base (calendar Q3 2026 = TCS Q2 FY27; run-rate = quarter x 4) ---
-c = core["TCS"]
+c = trad["TCS"]
 tcs_total = f(c["revenue_end_usd_m"]) * 4 / 1000          # $bn
 tcs_ai_rr = f(pool["TCS"]["ai_runrate_mid_usd_bn"])        # $bn, company-reported annualised
-tcs_core = f(c["core_end_usd_m"]) * 4 / 1000               # $bn
-core_g = f(c["core_growth_annualised_pct"])                # %/yr
+tcs_non_ai = f(c["non_ai_end_usd_m"]) * 4 / 1000               # $bn
+non_ai_g = f(c["non_ai_growth_annualised_pct"])                # %/yr
 
-# AI growth needed just to hold total revenue flat if the core keeps shrinking at today's pace
-ai_needed_flat = -core_g / 100 * tcs_core / tcs_ai_rr * 100
+# AI growth needed just to hold total revenue flat if traditional services keep shrinking at today's pace
+ai_needed_flat = -non_ai_g / 100 * tcs_non_ai / tcs_ai_rr * 100
 
-# Sensitivity: one-year total growth for combinations of core growth and AI growth
-CORE_CASES = [core_g, -1.5, 0.0, 2.0]
+# Sensitivity: one-year total growth for combinations of traditional services growth and AI growth
+CORE_CASES = [non_ai_g, -1.5, 0.0, 2.0]
 AI_CASES = [30, 60, 100]
 sens = [
     {
-        "core_growth_pct": cg,
-        "cells": [round((tcs_ai_rr * ag / 100 + tcs_core * cg / 100) / tcs_total * 100, 1) for ag in AI_CASES],
+        "non_ai_growth_pct": cg,
+        "cells": [round((tcs_ai_rr * ag / 100 + tcs_non_ai * cg / 100) / tcs_total * 100, 1) for ag in AI_CASES],
     }
     for cg in CORE_CASES
 ]
-# AI growth needed for 8% total growth (management's "high-single-digit" ambition, N4) at each core case
-ai_needed_8 = [{"core_growth_pct": cg, "ai_growth_pct": round((0.08 * tcs_total - tcs_core * cg / 100) / tcs_ai_rr * 100)} for cg in CORE_CASES]
-# Elasticities: total-growth points per 1pt of core growth and per 10pts of AI growth
-per_core_pt = tcs_core / tcs_total
+# AI growth needed for 8% total growth (management's "high-single-digit" ambition, N4) at each traditional-services case
+ai_needed_8 = [{"non_ai_growth_pct": cg, "ai_growth_pct": round((0.08 * tcs_total - tcs_non_ai * cg / 100) / tcs_ai_rr * 100)} for cg in CORE_CASES]
+# Elasticities: total-growth points per 1pt of traditional services growth and per 10pts of AI growth
+per_non_ai_pt = tcs_non_ai / tcs_total
 per_ai_10pt = tcs_ai_rr * 0.10 / tcs_total * 100
 
 ai_series = [{"period": r["period_label"], "usd_bn": f(r["value"]) / 1000} for r in tcs_ai]
@@ -81,8 +81,8 @@ out = {
         "revenue_runrate_bn": round(tcs_total, 2),
         "ai_runrate_bn": tcs_ai_rr,
         "ai_share_pct": f(pool["TCS"]["ai_share_of_revenue_pct"]),
-        "core_runrate_bn": round(tcs_core, 2),
-        "core_growth_pct": core_g,
+        "non_ai_runrate_bn": round(tcs_non_ai, 2),
+        "non_ai_growth_pct": non_ai_g,
         "ai_growth_annualised_pct": f(c["ai_growth_annualised_pct"]),
         "ai_3q_growth_pct": round(ai_3q_growth),
         "ai_series": ai_series,
@@ -106,20 +106,20 @@ out = {
     "ceo": {
         # Value of each $1k of revenue per employee at TCS's headcount (USD bn)
         "rpe_1k_value_bn": round(int(prod["TCS"]["headcount"]) * 1000 / 1e9, 1),
-        # Fixing the core (from today's decline to 0%): total-growth points and revenue per year
-        "core_fix_total_pts": round(-core_g * per_core_pt, 1),
-        "core_fix_value_bn": round(-core_g / 100 * tcs_core, 1),
-        "core_fix_equiv_ai_pts": round(-core_g * per_core_pt / per_ai_10pt * 10),
-        "core_vs_ai_ratio": round(per_core_pt / (per_ai_10pt / 10)),
+        # Fixing traditional services (from today's decline to 0%): total-growth points and revenue per year
+        "non_ai_fix_total_pts": round(-non_ai_g * per_non_ai_pt, 1),
+        "non_ai_fix_value_bn": round(-non_ai_g / 100 * tcs_non_ai, 1),
+        "non_ai_fix_equiv_ai_pts": round(-non_ai_g * per_non_ai_pt / per_ai_10pt * 10),
+        "non_ai_vs_ai_ratio": round(per_non_ai_pt / (per_ai_10pt / 10)),
         "growth_rank_cc": int(mom["TCS"]["rank_growth"]),
         "btb_rank": sorted([f(score[k]["book_to_bill"]) for k in FIRMS], reverse=True).index(f(score["TCS"]["book_to_bill"])) + 1,
     },
     "sensitivity": {"ai_cases_pct": AI_CASES, "rows": sens},
-    "elasticity": {"total_pts_per_core_pt": round(per_core_pt, 2), "total_pts_per_10pt_ai": round(per_ai_10pt, 2)},
+    "elasticity": {"total_pts_per_non_ai_pt": round(per_non_ai_pt, 2), "total_pts_per_10pt_ai": round(per_ai_10pt, 2)},
     "peers": {
         k: {
-            "core_growth_pct": f(core[k]["core_growth_annualised_pct"]) if k in core else None,
-            "ai_growth_pct": f(core[k]["ai_growth_annualised_pct"]) if k in core else None,
+            "non_ai_growth_pct": f(trad[k]["non_ai_growth_annualised_pct"]) if k in trad else None,
+            "ai_growth_pct": f(trad[k]["ai_growth_annualised_pct"]) if k in trad else None,
             "yoy_cc_pct": f(share[k]["yoy_cc_pct"]),
             "p1_events": int(mom[k]["p1_events"]),
             "book_to_bill": f(score[k]["book_to_bill"]),

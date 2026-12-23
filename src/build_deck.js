@@ -80,8 +80,8 @@ pres.addSection({ title: "Introduction" });
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Introduction" });
   tb(s, "PORTFOLIO PROJECT 3 OF 3  ·  AI-ASSISTED CONSULTING REPORT", { x: 0.7, y: 0.8, w: 11.5, h: 0.35, fontSize: 12, bold: true, color: HEX.pale, charSpacing: 1 });
   tb(s, "Getting ahead of AI deflation", { x: 0.7, y: 1.6, w: 11.5, h: 1.1, fontFace: "Arial", fontSize: 44, bold: true, color: C.background1 });
-  tb(s, "A growth agenda for TCS: how an Indian IT services leader should respond when AI shrinks its core business", { x: 0.7, y: 2.75, w: 9.8, h: 1.0, fontSize: 20, color: C.background1 });
-  const stats = [[`$${T.ai_runrate_bn.toFixed(1)} bn`, "TCS AI revenue run-rate"], [sg(T.core_growth_pct), "core (non-AI) revenue growth a year"], [`~${D.ai_needed_flat_pct}%`, "AI growth needed just to stand still"]];
+  tb(s, "A growth agenda for TCS: how an Indian IT services leader should respond when AI shrinks its traditional services business", { x: 0.7, y: 2.75, w: 9.8, h: 1.0, fontSize: 20, color: C.background1 });
+  const stats = [[`$${T.ai_runrate_bn.toFixed(1)} bn`, "TCS AI services revenue run-rate"], [sg(T.non_ai_growth_pct), "traditional services (non-AI) revenue growth a year"], [`~${D.ai_needed_flat_pct}%`, "AI growth needed just to stand still"]];
   stats.forEach(([big, lab], i) => {
     const x = 0.7 + i * 3.7;
     tb(s, big, { x, y: 4.25, w: 3.4, h: 0.75, fontFace: "Arial", fontSize: 36, bold: true, color: i === 0 ? C.background1 : HEX.hi });
@@ -96,7 +96,7 @@ pres.addSection({ title: "Introduction" });
 {
   const K = D.ceo;
   const s = content("Introduction", "EXECUTIVE SUMMARY",
-    `TCS is winning the AI race but losing its $${T.core_runrate_bn.toFixed(1)} bn core. The fastest route back to growth is fixing the core, not chasing the AI headline`);
+    `TCS is winning the AI race, but its $${T.non_ai_runrate_bn.toFixed(1)} bn traditional services business is shrinking. Fix that before chasing the AI headline`);
   const XS = { light: "F4F1F6", line: "DDD6E3", soft: "E4DDEA" };
   const box = (x, y, w, h, fill, name, line) =>
     s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: line || fill, width: 0.75 }, objectName: name });
@@ -105,8 +105,8 @@ pres.addSection({ title: "Introduction" });
   // Row 1: the problem in four numbers
   label("THE PROBLEM IN FOUR NUMBERS", 0.5, 1.62, 6, C.accent5);
   const kpis = [
-    [`$${T.ai_runrate_bn.toFixed(1)} bn`, `AI revenue run-rate, up ${T.ai_3q_growth_pct}% in three quarters`, HEX.teal],
-    [sg(T.core_growth_pct), `a year: the $${T.core_runrate_bn.toFixed(1)} bn non-AI core is shrinking`, HEX.red],
+    [`$${T.ai_runrate_bn.toFixed(1)} bn`, `AI services revenue run-rate, up ${T.ai_3q_growth_pct}% in three quarters`, HEX.teal],
+    [sg(T.non_ai_growth_pct), `a year: the $${T.non_ai_runrate_bn.toFixed(1)} bn traditional services business is shrinking`, HEX.red],
     [`+${T.yoy_usd_pct}%`, `growth vs ${M.gartner_it_services_growth_pct}% for the market (different bases): TCS trails`, HEX.red],
     [`~${D.ai_needed_flat_pct}%`, "a year of AI growth needed just to keep revenue flat", HEX.red],
   ];
@@ -122,12 +122,12 @@ pres.addSection({ title: "Introduction" });
   const top = 3.13, hgt = 2.9;
   box(0.5, top, 5.9, hgt, HEX.dark, "insight");
   label("OUR INSIGHT", 0.75, top + 0.2, 3, HEX.hi);
-  tb(s, `~${K.core_vs_ai_ratio}×`, { x: 0.75, y: top + 0.5, w: 1.75, h: 0.9, fontFace: "Arial", fontSize: 54, bold: true, color: HEX.hi, valign: "middle" });
+  tb(s, `~${K.non_ai_vs_ai_ratio}×`, { x: 0.75, y: top + 0.5, w: 1.75, h: 0.9, fontFace: "Arial", fontSize: 54, bold: true, color: HEX.hi, valign: "middle" });
   tb(s, [
-    { text: `One point of core growth is worth ~${K.core_vs_ai_ratio} points of AI growth.`, options: { bold: true, color: HEX.white, breakLine: true } },
-    { text: `Lifting the core adds ~${K.core_fix_total_pts} pts of growth a year (~$${K.core_fix_value_bn.toFixed(1)} bn).`, options: { color: XS.soft } },
+    { text: `One point of traditional services growth is worth ~${K.non_ai_vs_ai_ratio} points of AI growth.`, options: { bold: true, color: HEX.white, breakLine: true } },
+    { text: `Lifting traditional services adds ~${K.non_ai_fix_total_pts} pts of growth a year (~$${K.non_ai_fix_value_bn.toFixed(1)} bn).`, options: { color: XS.soft } },
   ], { x: 2.6, y: top + 0.52, w: 3.65, h: 0.9, fontSize: 14, valign: "middle", paraSpaceAfter: 3 });
-  tb(s, "Why the core is slipping", { x: 0.75, y: top + 1.62, w: 5.4, h: 0.26, fontSize: 12.5, bold: true, color: HEX.hi });
+  tb(s, "Why traditional services are slipping", { x: 0.75, y: top + 1.62, w: 5.4, h: 0.26, fontSize: 12.5, bold: true, color: HEX.hi });
   tb(s, [
     { text: "Hidden price deflation: ", options: { bold: true, color: HEX.white } },
     { text: `book-to-bill ranks #${K.btb_rank} of 8, growth only #${K.growth_rank_cc}`, options: { color: XS.soft, breakLine: true } },
@@ -145,7 +145,7 @@ pres.addSection({ title: "Introduction" });
     ["Lead the re-pricing", "Pilot outcome pricing on renewals due within 24 months"],
     ["Turn alliances into capacity", "Back 2–3 AI platforms and publish certified headcount"],
     ["Win share, not just deals", "Launch a GCC-takeover offer and a scale M&A screen"],
-    ["Make core growth a board KPI", "Report it next to AI revenue every quarter"],
+    ["Make traditional services growth a board KPI", "Report it next to AI services revenue every quarter"],
   ];
   dec.forEach(([h, d], i) => {
     const y = top + 0.55 + i * 0.5;
@@ -154,19 +154,19 @@ pres.addSection({ title: "Introduction" });
     tb(s, h, { x: dx + 0.75, y, w: dw - 0.95, h: 0.24, fontSize: 13.5, bold: true, color: HEX.teal });
     tb(s, d, { x: dx + 0.75, y: y + 0.22, w: dw - 0.95, h: 0.22, fontSize: 12.5, color: HEX.ink });
   });
-  tb(s, [{ text: "Stop: ", options: { bold: true, color: C.accent3 } }, { text: "chasing the AI revenue headline and adding partnership announcements", options: { color: HEX.grey } }],
+  tb(s, [{ text: "Stop: ", options: { bold: true, color: C.accent3 } }, { text: "chasing the AI headline and adding partnership announcements", options: { color: HEX.grey } }],
     { x: dx + 0.25, y: top + hgt - 0.34, w: dw - 0.45, h: 0.24, fontSize: 12, valign: "middle" });
 
   // Row 3: the 24-month test
   const ty = 6.13;
   box(0.5, ty, 12.3, 0.55, XS.soft, "test");
   tb(s, "THE 24-MONTH TEST", { x: 0.72, y: ty, w: 2.2, h: 0.55, fontSize: 11, bold: true, color: HEX.teal, charSpacing: 2, valign: "middle" });
-  [["Core growth", `${sg(T.core_growth_pct)} → ≥ 0%`], ["Outcome-priced revenue", "disclosed"], ["Revenue per employee", `$${T.rev_per_employee_k}k → $${D.rpe_peer_median_k}k`]].forEach(([k, v], i) => {
+  [["Traditional growth", `${sg(T.non_ai_growth_pct)} → ≥ 0%`], ["Outcome-priced revenue", "disclosed"], ["Revenue per employee", `$${T.rev_per_employee_k}k → $${D.rpe_peer_median_k}k`]].forEach(([k, v], i) => {
     tb(s, [{ text: k + "  ", options: { color: HEX.ink } }, { text: v, options: { bold: true, color: HEX.teal } }], { x: 3.0 + i * 3.27, y: ty, w: 3.15, h: 0.55, fontSize: 13.5, valign: "middle" });
   });
   tb(s, "Source: TCS quarterly results (latest quarter = calendar Q3 2026, run-rate = quarter × 4), Gartner IT services forecast, eight-company peer set. Insights and decisions are the author's judgement; the price-deflation point is a hypothesis to test on renewal pricing.",
     { x: 0.5, y: 6.73, w: 12.3, h: 0.32, fontSize: 9, color: C.accent5 });
-  s.addNotes(`Read the title, then left to right. If there is time for one number, use the ~${K.core_vs_ai_ratio}x: one point of core growth is worth about ${K.core_vs_ai_ratio} points of AI growth. Then ask for the four decisions and agree the 24-month test.`);
+  s.addNotes(`Read the title, then left to right. If there is time for one number, use the ~${K.non_ai_vs_ai_ratio}x: one point of traditional services growth is worth about ${K.non_ai_vs_ai_ratio} points of AI growth. Then ask for the four decisions and agree the 24-month test.`);
 }
 
 // ================= 3. Question and objectives =================
@@ -178,8 +178,8 @@ pres.addSection({ title: "Introduction" });
   const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 12, color: HEX.ink, fontFace: FONT, valign: "middle" }, o) });
   const rows = [
     [{ text: "Client and question", options: hdr }, { text: "Strength of evidence", options: hdr }, { text: "Verdict", options: hdr }],
-    [cell("A. TCS: how to respond to AI deflation", { bold: true }), cell("Company-reported AI revenue (grade A), four quarters of history, clearest tension: strong bookings, slow growth"), cell("Chosen", { bold: true, color: HEX.green })],
-    [cell("B. Infosys: why AI is not lifting growth"), cell("Fastest core decline (−5.9%/yr), but Infosys uses the broadest AI definition, so the finding is the least robust"), cell("Not chosen", { color: HEX.grey })],
+    [cell("A. TCS: how to respond to AI deflation", { bold: true }), cell("Company-reported AI services revenue (grade A), four quarters of history, clearest tension: strong bookings, slow growth"), cell("Chosen", { bold: true, color: HEX.green })],
+    [cell("B. Infosys: why AI is not lifting growth"), cell("Fastest traditional-services decline (−5.9%/yr), but Infosys uses the broadest AI definition, so the finding is the least robust"), cell("Not chosen", { color: HEX.grey })],
     [cell("C. A GCC / enterprise buyer: how to capture AI savings in vendor contracts"), cell("Strong question, but Projects 1 and 2 hold vendor-side data, not contract or buyer data"), cell("Not chosen", { color: HEX.grey })],
   ];
   s.addTable(rows, { x: 0.5, y: 2.05, w: 7.4, colW: [2.4, 3.9, 1.1], rowH: [0.4, 1.05, 1.05, 1.05], border: { type: "solid", color: HEX.line, pt: 0.75 }, fill: { color: HEX.white }, margin: 0.08, objectName: "options-table" });
@@ -194,7 +194,7 @@ pres.addSection({ title: "Introduction" });
   tb(s, "Scope", { x: 8.5, y: 3.95, w: 4.1, h: 0.3, fontSize: 13, bold: true, color: C.accent1 });
   tb(s, `TCS vs 7 peers from Projects 1 and 2; public data; latest quarter = calendar Q3 2026. Out of scope: the HyperVault data-centre business (N6, N7; a separate capex case) and the share price.`, { x: 8.5, y: 4.27, w: 4.1, h: 0.95, fontSize: 13 });
   tb(s, "Decision owner (hypothetical): CEO and strategy office", { x: 8.5, y: 5.2, w: 4.1, h: 0.3, fontSize: 12, italic: true, color: C.accent5 });
-  source(s, "Project 2 core-vs-AI analysis (sql/03_core_vs_ai.sql) and evidence grades; author's framing.");
+  source(s, "Project 2 traditional-vs-AI analysis (sql/03_non_ai_vs_ai.sql) and evidence grades; author's framing.");
 }
 
 // ================= 4. Situation =================
@@ -202,7 +202,7 @@ pres.addSection({ title: "Situation and complication" });
 {
   const s = content("Situation and complication", "SITUATION",
     `AI is already a $${T.ai_runrate_bn.toFixed(1)} bn, ${Math.round(T.ai_share_pct)}% business for TCS, and bookings are healthy`);
-  s.addChart(pres.charts.BAR, [{ name: "Annualised AI revenue, USD bn", labels: T.ai_series.map(r => r.period), values: T.ai_series.map(r => r.usd_bn) }], Object.assign(chartBase(), {
+  s.addChart(pres.charts.BAR, [{ name: "Annualised AI services revenue, USD bn", labels: T.ai_series.map(r => r.period), values: T.ai_series.map(r => r.usd_bn) }], Object.assign(chartBase(), {
     x: 0.5, y: 1.65, w: 7.2, h: 4.8, barDir: "col", barGapWidthPct: 55, chartColors: [HEX.teal],
     showTitle: true, title: "TCS annualised AI services revenue, USD bn (company-reported)",
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", dataLabelFontSize: 14, dataLabelFontBold: true,
@@ -227,19 +227,19 @@ pres.addSection({ title: "Situation and complication" });
 // ================= 5. Complication 1 =================
 {
   const s = content("Situation and complication", "COMPLICATION 1",
-    "But AI is replacing TCS's core business rather than adding to it, and TCS is trailing the market");
+    "But AI is replacing TCS's traditional services business rather than adding to it, and TCS is trailing the market");
   const disc = ["Infosys", "TCS", "HCLTech", "Accenture"];
-  const coreVals = disc.map(k => P[k].core_growth_pct);
-  s.addChart(pres.charts.BAR, [{ name: "Core growth", labels: disc, values: coreVals }], Object.assign(chartBase(), {
+  const nonAiVals = disc.map(k => P[k].non_ai_growth_pct);
+  s.addChart(pres.charts.BAR, [{ name: "Traditional services growth", labels: disc, values: nonAiVals }], Object.assign(chartBase(), {
     x: 0.5, y: 1.65, w: 6.0, h: 4.25, barDir: "col", barGapWidthPct: 60,
-    chartColors: coreVals.map((v, i) => disc[i] === "TCS" ? HEX.red : v < 0 ? HEX.hi : HEX.green),
-    invertedColors: coreVals.map((v, i) => disc[i] === "TCS" ? HEX.red : v < 0 ? HEX.hi : HEX.green),
-    showTitle: true, title: "Core (non-AI) revenue growth, annualised %",
+    chartColors: nonAiVals.map((v, i) => disc[i] === "TCS" ? HEX.red : v < 0 ? HEX.hi : HEX.green),
+    invertedColors: nonAiVals.map((v, i) => disc[i] === "TCS" ? HEX.red : v < 0 ? HEX.hi : HEX.green),
+    showTitle: true, title: "Traditional services (non-AI) revenue growth, annualised %",
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "+0.0;−0.0", dataLabelFontBold: true,
     valAxisHidden: true, valAxisMinVal: -7, valAxisMaxVal: 6, valGridLine: { style: "none" }, catAxisLabelPos: "low",
   }));
   const aiG = disc.map(k => `${k} ${Math.round(P[k].ai_growth_pct)}%`).join(" · ");
-  tb(s, `AI revenue growth, annualised, over each firm's own window: ${aiG}`, { x: 0.5, y: 5.95, w: 6.0, h: 0.55, fontSize: 12, color: C.accent5 });
+  tb(s, `AI services revenue growth, annualised, over each firm's own window: ${aiG}`, { x: 0.5, y: 5.95, w: 6.0, h: 0.55, fontSize: 12, color: C.accent5 });
 
   const share = Object.fromEntries(fs.readFileSync(path.join(ROOT, "data/inputs/01_market_share.csv"), "utf8").trim().split("\n").slice(1).map(l => { const c = l.split(","); return [c[0], parseFloat(c[6])]; }));
   const order = Object.keys(share).sort((a, b) => share[b] - share[a]);
@@ -252,8 +252,8 @@ pres.addSection({ title: "Situation and complication" });
     showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", catAxisOrientation: "maxMin",
     valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 15, valGridLine: { style: "none" }, catAxisLabelFontSize: 11,
   }));
-  source(s, "Project 2 sql/03_core_vs_ai.sql (Infosys, TCS: Q3 FY26→Q2 FY27; HCLTech: Q2 FY26→Q2 FY27; Accenture FY24→FY25) and sql/01_market_share.sql; market = Gartner IT services spending growth 2026 (GARTNER_IT_FEB26). Capgemini includes the WNS acquisition.");
-  s.addNotes(`Core shrinkage is an upper bound: some 'AI growth' may be existing work relabelled. The eight firms together grew ${M.eight_yoy_usd_pct}% vs the market's ${M.gartner_it_services_growth_pct}%.`);
+  source(s, "Project 2 sql/03_non_ai_vs_ai.sql (Infosys, TCS: Q3 FY26→Q2 FY27; HCLTech: Q2 FY26→Q2 FY27; Accenture FY24→FY25) and sql/01_market_share.sql; market = Gartner IT services spending growth 2026 (GARTNER_IT_FEB26). Capgemini includes the WNS acquisition.");
+  s.addNotes(`Traditional-services decline is an upper bound: some 'AI growth' may be existing work relabelled. The eight firms together grew ${M.eight_yoy_usd_pct}% vs the market's ${M.gartner_it_services_growth_pct}%.`);
 }
 
 // ================= 6. Complication 2 =================
@@ -306,24 +306,24 @@ pres.addSection({ title: "Situation and complication" });
 // ================= 7. The arithmetic =================
 {
   const s = content("Situation and complication", "SO WHAT: THE ARITHMETIC",
-    `At today's core decline, TCS's AI business must grow ~${D.ai_needed_flat_pct}% a year just for the company to stand still`);
+    `At today's traditional-services decline, TCS's AI business must grow ~${D.ai_needed_flat_pct}% a year just for the company to stand still`);
   tb(s, "TCS total revenue growth over one year, % (derived)", { x: 0.5, y: 1.65, w: 7.4, h: 0.35, fontSize: 15, bold: true, color: C.accent1 });
   const heat = v => (v < 1 ? "F9D0DE" : v < 5 ? "E4DDEA" : "D3E0F2");
   const H = { bold: true, color: HEX.white, fill: { color: HEX.teal }, fontSize: 13, fontFace: FONT, align: "center", valign: "middle" };
-  const rows = [[{ text: "Core growth ↓ · AI growth →", options: Object.assign({}, H, { align: "left" }) }, ...D.sensitivity.ai_cases_pct.map(a => ({ text: `+${a}%`, options: H }))]];
+  const rows = [[{ text: "Traditional ↓ · AI growth →", options: Object.assign({}, H, { align: "left" }) }, ...D.sensitivity.ai_cases_pct.map(a => ({ text: `+${a}%`, options: H }))]];
   D.sensitivity.rows.forEach((r, i) => {
     rows.push([
-      { text: (i === 0 ? `${sg(r.core_growth_pct)} (today)` : sg(r.core_growth_pct)), options: { bold: true, fontSize: 14, color: HEX.ink, fontFace: FONT, fill: { color: HEX.light }, valign: "middle" } },
+      { text: (i === 0 ? `${sg(r.non_ai_growth_pct)} (today)` : sg(r.non_ai_growth_pct)), options: { bold: true, fontSize: 14, color: HEX.ink, fontFace: FONT, fill: { color: HEX.light }, valign: "middle" } },
       ...r.cells.map(v => ({ text: sg(v), options: { fontSize: 18, bold: true, color: HEX.ink, fontFace: FONT, align: "center", valign: "middle", fill: { color: heat(v) } } })),
     ]);
   });
   s.addTable(rows, { x: 0.5, y: 2.1, w: 7.4, colW: [3.2, 1.4, 1.4, 1.4], rowH: [0.5, 0.7, 0.7, 0.7, 0.7], border: { type: "solid", color: HEX.white, pt: 2 }, objectName: "sensitivity" });
-  tb(s, `Base: AI $${T.ai_runrate_bn.toFixed(1)} bn and core $${T.core_runrate_bn.toFixed(1)} bn run-rate. For reference, Project 2's Base scenario assumes AI growth halves to 20–35% a year.`, { x: 0.5, y: 5.85, w: 7.4, h: 0.6, fontSize: 12, color: C.accent5 });
+  tb(s, `Base: AI services $${T.ai_runrate_bn.toFixed(1)} bn and traditional services $${T.non_ai_runrate_bn.toFixed(1)} bn run-rate. For reference, Project 2's Base scenario assumes AI growth halves to 20–35% a year.`, { x: 0.5, y: 5.85, w: 7.4, h: 0.6, fontSize: 12, color: C.accent5 });
 
   const call = [
-    ["~" + D.elasticity.total_pts_per_core_pt + " pt", `of total growth from each 1 pt of core growth`],
+    ["~" + D.elasticity.total_pts_per_non_ai_pt + " pt", `of total growth from each 1 pt of traditional services growth`],
     ["~" + D.elasticity.total_pts_per_10pt_ai.toFixed(1) + " pt", "of total growth from each 10 pts of AI growth"],
-    [`${D.ai_needed_for_8pct[0].ai_growth_pct}% vs ${D.ai_needed_for_8pct[2].ai_growth_pct}%`, "AI growth needed for 8% total growth with the core at −3.6% vs flat"],
+    [`${D.ai_needed_for_8pct[0].ai_growth_pct}% vs ${D.ai_needed_for_8pct[2].ai_growth_pct}%`, "AI growth needed for 8% total growth with traditional services at −3.6% vs flat"],
   ];
   call.forEach(([big, txt], i) => {
     const y = 1.65 + i * 1.42;
@@ -331,21 +331,21 @@ pres.addSection({ title: "Situation and complication" });
     tb(s, big, { x: 8.5, y: y + 0.12, w: 4.1, h: 0.6, fontFace: "Arial", fontSize: 26, bold: true, color: i === 2 ? HEX.hi : C.accent1 });
     tb(s, txt, { x: 8.5, y: y + 0.72, w: 4.1, h: 0.55, fontSize: 13, color: i === 2 ? C.background1 : C.text1 });
   });
-  tb(s, "Implication: stopping the core decline is worth more than accelerating AI. TCS management's high-single-digit growth ambition (N4) is out of reach on AI alone.", { x: 8.3, y: 5.92, w: 4.5, h: 0.6, fontSize: 12, bold: true, color: C.accent3 });
-  source(s, "Derived in src/derive.py from Project 2 TCS core-vs-AI split (Q2 FY27 × 4). One-year arithmetic, not a forecast. N4 Business Today reporting JM Financial (8 Sep 2026).");
+  tb(s, "Implication: stopping the traditional-services decline is worth more than accelerating AI. TCS management's high-single-digit growth ambition (N4) is out of reach on AI alone.", { x: 8.3, y: 5.92, w: 4.5, h: 0.6, fontSize: 12, bold: true, color: C.accent3 });
+  source(s, "Derived in src/derive.py from Project 2 TCS traditional-vs-AI split (Q2 FY27 × 4). One-year arithmetic, not a forecast. N4 Business Today reporting JM Financial (8 Sep 2026).");
 }
 
 // ================= 8. Resolution overview =================
 pres.addSection({ title: "Recommendations" });
 const RECS = [
-  { n: 1, t: "Lead the re-pricing", what: "Move the application and infrastructure annuity book to outcome pricing on TCS's terms, before clients force renegotiation", impact: "High", time: "6–18 months", why: `The ${sg(T.core_growth_pct)} core decline is the biggest drag on growth` },
+  { n: 1, t: "Lead the re-pricing", what: "Move the application and infrastructure annuity book to outcome pricing on TCS's terms, before clients force renegotiation", impact: "High", time: "6–18 months", why: `The ${sg(T.non_ai_growth_pct)} traditional-services decline is the biggest drag on growth` },
   { n: 2, t: "Turn alliances into certified capacity", what: "Concentrate on 2–3 platforms; sell named, certified delivery teams rather than partnership badges", impact: "Medium", time: "6–12 months", why: `Announcements do not predict growth (ρ = ${mn(M.spearman_events_vs_growth)})` },
   { n: 3, t: "Win share, not just deals", what: "AI-led operations, GCC takeovers and scale M&A to turn strong bookings into growth", impact: "High", time: "12–36 months", why: `Book-to-bill ${T.book_to_bill.toFixed(2)}, yet growth ${T.yoy_usd_pct}% vs market ${M.gartner_it_services_growth_pct}%` },
-  { n: 4, t: "Manage “net-new AI”", what: "Run and report the business on core growth, AI bookings and revenue per employee, not the AI revenue line", impact: "Enabler", time: "0–6 months", why: `AI share does not predict growth (ρ = ${mn(M.spearman_ai_vs_growth)})` },
+  { n: 4, t: "Manage “net-new AI”", what: "Run and report the business on traditional services growth, AI bookings and revenue per employee, not the AI services revenue line", impact: "Enabler", time: "0–6 months", why: `AI share does not predict growth (ρ = ${mn(M.spearman_ai_vs_growth)})` },
 ];
 {
   const s = content("Recommendations", "RESOLUTION",
-    "Four moves, led by re-pricing the core before clients force it");
+    "Four moves, led by re-pricing traditional services before clients force it");
   RECS.forEach((r, i) => {
     const x = 0.5 + i * 3.1, y = 1.7, w = 2.9;
     card(s, x, y, w, 4.75, i === 0 ? HEX.teal : HEX.light, "rec-card-" + r.n);
@@ -366,12 +366,12 @@ const DETAIL = [
   {
     r: RECS[0],
     rationale: [
-      `The core (${sg(T.core_growth_pct)}/yr) is the biggest drag on growth (slide 7)`,
+      `Traditional services (${sg(T.non_ai_growth_pct)}/yr) are the biggest drag on growth (slide 7)`,
       "Clients want 25–30% less and reopen deals within 24 months (N1, N2)",
       "A Reuters report says ~80% of TCS's finance, HR and BPO contracts run on outcomes (N1): extend the model to the larger IT annuity book",
     ],
     kpis: [
-      `Core (non-AI) growth: ${sg(T.core_growth_pct)}/yr → ≥ 0% within 24 months`,
+      `Traditional services (non-AI) growth: ${sg(T.non_ai_growth_pct)}/yr → ≥ 0% within 24 months`,
       "Share of revenue on outcome or transaction pricing (start disclosing)",
       "Price change achieved on renewals",
       "EBIT margin vs the FY27 exit target of 25%+ (N4)",
@@ -394,7 +394,7 @@ const DETAIL = [
       "Partner-sourced pipeline value",
     ],
     risks: [
-      "Model leadership shifts → keep a 2–3 platform core, review it every year",
+      "Model leadership shifts → keep a shortlist of 2–3 platforms, review it every year",
       "Partner channel conflict → agree co-sell rules up front",
     ],
   },
@@ -420,16 +420,16 @@ const DETAIL = [
     r: RECS[3],
     rationale: [
       `AI share of revenue does not predict growth (ρ = ${mn(M.spearman_ai_vs_growth)}, n=8, not significant; five AI shares are estimates)`,
-      "TCS's CEO: AI-assisted delivery is not automatically AI revenue (N5); the AI line can rise while the company stalls",
+      "TCS's CEO: AI-assisted delivery is not automatically AI services revenue (N5); the AI line can rise while the company stalls",
       `Revenue per employee $${T.rev_per_employee_k}k vs peer median $${D.rpe_peer_median_k}k (Accenture $${P.Accenture.rev_per_employee_k}k)`,
     ],
     kpis: [
-      "Core growth reported each quarter beside AI revenue",
+      "Traditional services growth reported each quarter beside AI services revenue",
       "AI share of bookings (leading indicator)",
       `Revenue per employee: $${T.rev_per_employee_k}k → peer median $${D.rpe_peer_median_k}k`,
     ],
     risks: [
-      "Disclosure exposes the core decline → publish it with the move-1 plan",
+      "Disclosure exposes the traditional-services decline → publish it with the move-1 plan",
       "Definition gaming → audit a sample of AI-tagged contracts each year",
     ],
   },
@@ -451,7 +451,7 @@ const detailSlide = (pair, title) => {
   return s;
 };
 {
-  const s = detailSlide([DETAIL[0], DETAIL[1]], "Moves 1–2: re-price the core on TCS's terms, and sell capacity rather than partnerships");
+  const s = detailSlide([DETAIL[0], DETAIL[1]], "Moves 1–2: re-price traditional services on TCS's terms, and sell capacity rather than partnerships");
   source(s, "N1 Reuters via Outsource Accelerator; N2 HFS Research; N4 Business Today/JM Financial; Project 1 events CTS-008, CTS-009; Project 2 sql/05. KPI targets are proposals, not forecasts.");
 }
 {
@@ -470,7 +470,7 @@ pres.addSection({ title: "Roadmap and next steps" });
     tb(s, p, { x: x0 + j * colW, y: 1.65, w: colW - 0.1, h: 0.45, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle" });
   });
   const plan = [
-    ["4. Manage “net-new AI”", ["Internal dashboard: core growth, AI bookings, revenue per employee", "Disclose core growth and AI bookings quarterly", "Tie leadership incentives to core growth"]],
+    ["4. Manage “net-new AI”", ["Internal dashboard: traditional services growth, AI bookings, revenue per employee", "Disclose traditional services growth and AI bookings quarterly", "Tie leadership incentives to traditional services growth"]],
     ["1. Lead the re-pricing", ["Pilot outcome pricing on renewals due within 24 months", "Roll out across the annuity book in waves", "Outcome pricing is the default for new annuity deals"]],
     ["2. Turn alliances into certified capacity", ["Choose 2–3 priority platforms; set certification targets", "Launch named, certified delivery teams", "Annual alliance review on bookings, not announcements"]],
     ["3. Win share, not just deals", ["Package a GCC-takeover offer; build an M&A screen", "Execute GCC transfers and 1–2 scale deals", "Integrate; track share vs the market"]],
@@ -483,7 +483,7 @@ pres.addSection({ title: "Roadmap and next steps" });
       tb(s, t, { x: x0 + j * colW + 0.12, y: y + 0.05, w: colW - 0.34, h: 0.75, fontSize: 12, valign: "middle" });
     });
   });
-  const gates = ["Gate: core-growth baseline agreed; pilot renewals chosen", "Gate: core growth stops falling; first scale deal decided", "Gate: core growth ≥ 0%; share of the market rising"];
+  const gates = ["Gate: traditional-services-growth baseline agreed; pilot renewals chosen", "Gate: traditional services growth stops falling; first scale deal decided", "Gate: traditional services growth ≥ 0%; share of the market rising"];
   gates.forEach((g, j) => tb(s, "◆ " + g, { x: x0 + j * colW, y: 6.17, w: colW - 0.1, h: 0.45, fontSize: 11, bold: true, color: C.accent2 }));
   tb(s, "Decision gates", { x: 0.5, y: 6.17, w: 2.7, h: 0.45, fontSize: 13, bold: true, color: C.accent2 });
   source(s, "Author's proposal. Phases start from the decision date; move 4 comes first because it sets the baseline the other moves are measured against.");
@@ -510,9 +510,9 @@ pres.addSection({ title: "Roadmap and next steps" });
   });
   tb(s, "Limitations (read before quoting a number)", { x: 6.9, y: 1.65, w: 5.9, h: 0.35, fontSize: 16, bold: true, color: C.accent3 });
   const lim = [
-    "AI revenue definitions differ by firm; TCS reports “AI services” revenue",
-    "Core shrinkage is an upper bound: some AI growth may be relabelled work",
-    "TCS core growth rests on two points three quarters apart, annualised",
+    "AI services revenue definitions differ by firm; TCS reports “AI services” revenue",
+    "Traditional-services decline is an upper bound: some AI growth may be relabelled work",
+    "TCS traditional services growth rests on two points three quarters apart, annualised",
     "Run-rate = quarter × 4, which ignores seasonality",
     "Slide 7 is one-year arithmetic, not a forecast; KPI targets are proposals",
     "Correlations use 8 firms: directional, not proof",
@@ -535,7 +535,14 @@ pres.addSection({ title: "Appendix" });
     { text: "8 new public sources (N1–N8) for pricing and strategy context", options: { bullet: true, breakLine: true } },
     { text: "Basis: calendar Q3 2026; run-rate = quarter × 4; USD", options: { bullet: true, breakLine: true } },
     { text: "Built with AI assistance (disclosed in the README); the author set the question, checked every figure and owns the conclusions", options: { bullet: true } },
-  ], { x: 0.5, y: 1.95, w: 4.0, h: 4.5, fontSize: 12, paraSpaceAfter: 4 });
+  ], { x: 0.5, y: 1.95, w: 4.0, h: 2.6, fontSize: 12, paraSpaceAfter: 4 });
+  tb(s, "Key terms", { x: 0.5, y: 4.6, w: 4.0, h: 0.35, fontSize: 15, bold: true, color: C.accent1 });
+  tb(s, [
+    { text: "AI services revenue: ", options: { bold: true } },
+    { text: "AI work clients pay for (strategy, building and integrating AI, AI-led managed services); excludes productivity gains from internal AI use", options: { bullet: false, breakLine: true } },
+    { text: "Traditional services revenue: ", options: { bold: true } },
+    { text: "total revenue minus AI services revenue", options: {} },
+  ], { x: 0.5, y: 4.95, w: 4.0, h: 1.3, fontSize: 11.5, paraSpaceAfter: 4, objectName: "key-terms" });
   const src = [
     ["P1", `AI-Powered CI Tracker: github.com/lokpriye96/ai-ci-tracker (${D.p1.events_verified} events, verified against source)`],
     ["P2", "GenAI Services Market Analytics: github.com/lokpriye96/genai-services-market-analytics (inputs used: TCS Q3 FY26–Q2 FY27 releases; Gartner IT services spending, 2026)"],
@@ -543,7 +550,7 @@ pres.addSection({ title: "Appendix" });
     ["N2", "HFS Research, 30 Jun 2026: contracts renegotiated within 24 months"],
     ["N3", "Let's Data Science reporting Moneycontrol, 27 Oct 2026: Everest Group deflation 2% to 5%"],
     ["N4", "Business Today reporting JM Financial, 8 Sep 2026: TCS growth ambition, margin target"],
-    ["N5", "Business Standard, 13 Jul 2026: TCS CEO on what counts as AI revenue"],
+    ["N5", "Business Standard, 13 Jul 2026: TCS CEO on what counts as AI services revenue"],
     ["N6", "Tata Group, 20 Nov 2025: TPG to invest up to Rs 8,820 crore in HyperVault; “largest AI-led technology services company”"],
     ["N7", "Inc42, 5 Sep 2026: HyperVault campus of up to 1 GW in Hyderabad"],
     ["N8", "People Matters, 10 Oct 2025: AI infrastructure revenue 18–24 months from kick-off"],
@@ -555,14 +562,14 @@ pres.addSection({ title: "Appendix" });
 
 // Speaker notes (slides 1-2 set their own above)
 const NOTES = {
-  3: "Why TCS: company-reported AI revenue with four quarters of history, and the clearest tension in the data: strong bookings but slow growth.",
+  3: "Why TCS: company-reported AI services revenue with four quarters of history, and the clearest tension in the data: strong bookings but slow growth.",
   4: "The good news first: AI is real money at TCS, $3.1 bn and growing fast, and the order book is healthy.",
-  5: "The problem: the non-AI core is shrinking at four of the firms that disclose AI revenue, and TCS is growing well below the market.",
+  5: "The problem: traditional services revenue is shrinking at four of the firms that disclose AI services revenue, and TCS is growing well below the market.",
   6: "Two forces behind it: clients are taking AI savings through price, and partnership announcements are not converting into growth.",
-  7: "The key number. With the core at -3.6%, AI must grow ~32% a year just to keep revenue flat. One point of core growth is worth about nine points of AI growth.",
+  7: "The key number. With traditional services at -3.6%, AI must grow ~32% a year just to keep revenue flat. One point of traditional services growth is worth about nine points of AI growth.",
   8: "Four moves in priority order. Re-pricing comes first because it attacks the biggest drag directly.",
   9: "Moves 1 and 2: each with the evidence behind it, the KPIs to track and the main risks with mitigations.",
-  10: "Moves 3 and 4: turning bookings into share, and measuring the business on net-new AI rather than the AI revenue line.",
+  10: "Moves 3 and 4: turning bookings into share, and measuring the business on net-new AI rather than the AI services revenue line.",
   11: "Measure first, so every later move has a baseline. Each phase ends with a decision gate.",
   12: "What I would do next with more access, and the limits of an outside-in view on public data.",
   13: "Every number traces to Project 1, Project 2 or one of eight cited public sources; full URLs are in the GitHub repo.",

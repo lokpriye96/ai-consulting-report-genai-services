@@ -154,6 +154,6 @@ def test_web_page_headline_figures_match_data():
     t = (Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
     t = re.sub(r"\s+", " ", h.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S))))
     tcs = d["tcs"]
-    core = f"{tcs['core_growth_pct']:+.1f}%".replace("-", "−").replace("+", "+")
+    core = f"{tcs['non_ai_growth_pct']:+.1f}%".replace("-", "−").replace("+", "+")
     for need in (f"${tcs['ai_runrate_bn']:.1f} bn", f"({tcs['ai_share_pct']}%)", core, f"~{d['ai_needed_flat_pct']}%"):
         assert need in t, f"docs/index.html is missing {need!r}: update the hand-typed headline figures"

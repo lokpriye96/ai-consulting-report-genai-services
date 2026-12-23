@@ -18,7 +18,7 @@ IN = ROOT / "data" / "inputs"
 FROM_P2 = {
     "01_market_share.csv": "outputs/sql_results/01_market_share.csv",
     "02_ai_pool.csv": "outputs/sql_results/02_ai_pool.csv",
-    "03_core_vs_ai.csv": "outputs/sql_results/03_core_vs_ai.csv",
+    "03_non_ai_vs_ai.csv": "outputs/sql_results/03_non_ai_vs_ai.csv",
     "04_productivity.csv": "outputs/sql_results/04_productivity.csv",
     "05_momentum_vs_money.csv": "outputs/sql_results/05_momentum_vs_money.csv",
     "06_scorecard.csv": "outputs/sql_results/06_scorecard.csv",
