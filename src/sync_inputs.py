@@ -20,7 +20,7 @@ FROM_P2 = {
     "02_ai_pool.csv": "outputs/sql_results/02_ai_pool.csv",
     "03_non_ai_vs_ai.csv": "outputs/sql_results/03_non_ai_vs_ai.csv",
     "04_productivity.csv": "outputs/sql_results/04_productivity.csv",
-    "05_momentum_vs_money.csv": "outputs/sql_results/05_momentum_vs_money.csv",
+    "05_momentum_vs_revenue.csv": "outputs/sql_results/05_momentum_vs_revenue.csv",
     "06_scorecard.csv": "outputs/sql_results/06_scorecard.csv",
     "market_sizing.csv": "outputs/analysis/market_sizing.csv",
     "scenarios.csv": "outputs/analysis/scenarios.csv",

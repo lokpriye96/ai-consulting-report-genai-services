@@ -300,7 +300,7 @@ pres.addSection({ title: "Situation and complication" });
   const nW = ["", "one", "two", "three", "four", "five"][top.length] || String(top.length), least = srt[srt.length - 1];
   const fastest = [...firms].sort((a, b) => P[b].yoy_cc_pct - P[a].yoy_cc_pct)[0];
   tb(s, `The ${nW} busiest announcers all grew under ${Math.ceil(maxG)}%` + (least === fastest ? `; ${least} grew fastest` : ""), { x: 7.1, y: 6.22, w: 5.7, h: 0.35, fontSize: 12, italic: true, color: C.accent5 });
-  source(s, "N1 Outsource Accelerator reporting Reuters (28 Aug 2026); N2 HFS Research (30 Jun 2026); N3 Let's Data Science reporting Moneycontrol/Everest Group (27 Oct 2026); Project 2 sql/05_momentum_vs_money.sql. Eight firms only: directional, not proof.");
+  source(s, "N1 Outsource Accelerator reporting Reuters (28 Aug 2026); N2 HFS Research (30 Jun 2026); N3 Let's Data Science reporting Moneycontrol/Everest Group (27 Oct 2026); Project 2 sql/05_momentum_vs_revenue.sql. Eight firms only: directional, not proof.");
 }
 
 // ================= 7. The arithmetic =================
@@ -563,7 +563,7 @@ pres.addSection({ title: "Appendix" });
 // Speaker notes (slides 1-2 set their own above)
 const NOTES = {
   3: "Why TCS: company-reported AI services revenue with four quarters of history, and the clearest tension in the data: strong bookings but slow growth.",
-  4: "The good news first: AI is real money at TCS, $3.1 bn and growing fast, and the order book is healthy.",
+  4: "The good news first: AI services revenue is real at TCS, $3.1 bn and growing fast, and the order book is healthy.",
   5: "The problem: traditional services revenue is shrinking at four of the firms that disclose AI services revenue, and TCS is growing well below the market.",
   6: "Two forces behind it: clients are taking AI savings through price, and partnership announcements are not converting into growth.",
   7: "The key number. With traditional services at -3.6%, AI must grow ~32% a year just to keep revenue flat. One point of traditional services growth is worth about nine points of AI growth.",
