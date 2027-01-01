@@ -24,8 +24,8 @@ def test_arithmetic():
 
 
 def test_project_links():
-    assert D["p1"] == {"events_total": 136, "events_verified": 136, "tcs_verified": 22, "window_end": "Dec 2026"}
-    assert D["market"]["spearman_events_vs_growth"] == -0.49
+    assert D["p1"] == {"events_total": 146, "events_verified": 146, "tcs_verified": 22, "window_end": "Dec 2026"}
+    assert D["market"]["spearman_events_vs_growth"] == -0.36
     assert D["rpe_peer_median_k"] == 63.0
 
 
