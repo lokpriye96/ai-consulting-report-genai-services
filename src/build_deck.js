@@ -276,7 +276,7 @@ pres.addSection({ title: "Situation and complication" });
   const firms = Object.keys(P);
   // Firms whose dots sit close together get their own labels to the left / right of the dot (text boxes);
   // every other firm keeps the chart's own label above its dot.
-  const near = (a, b) => Math.abs(P[a].p1_events - P[b].p1_events) <= 1 && Math.abs(P[a].yoy_cc_pct - P[b].yoy_cc_pct) < 1;
+  const near = (a, b) => Math.abs(P[a].p1_events - P[b].p1_events) <= 2 && Math.abs(P[a].yoy_cc_pct - P[b].yoy_cc_pct) < 1;
   const pairs = firms.filter(k => firms.some(j => j !== k && near(j, k)));
   const series = [{ name: "X", values: firms.map(k => P[k].p1_events) }, { name: "Revenue growth YoY cc %", values: firms.map(k => P[k].yoy_cc_pct), labels: firms.map(k => pairs.includes(k) ? "" : k) }];
   const evs = firms.map(k => P[k].p1_events), xMin = Math.min(...evs) - 2, xMax = Math.max(...evs) + 1;
