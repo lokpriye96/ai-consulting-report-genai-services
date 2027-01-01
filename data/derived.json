@@ -146,7 +146,7 @@
       "non_ai_growth_pct": null,
       "ai_growth_pct": null,
       "yoy_cc_pct": 4.8,
-      "p1_events": 23,
+      "p1_events": 24,
       "book_to_bill": 1.27,
       "rev_per_employee_k": 63.0
     },
@@ -170,7 +170,7 @@
       "non_ai_growth_pct": null,
       "ai_growth_pct": null,
       "yoy_cc_pct": 0.6,
-      "p1_events": 16,
+      "p1_events": 17,
       "book_to_bill": 0.99,
       "rev_per_employee_k": 44.2
     },
@@ -204,13 +204,13 @@
     "cognizant_gemini_staff": 18000
   },
   "p1": {
-    "events_total": 126,
-    "events_verified": 126,
+    "events_total": 128,
+    "events_verified": 128,
     "tcs_verified": 21,
     "window_end": "Dec 2026"
   },
   "readme": {
-    "p1_events": "126",
+    "p1_events": "128",
     "p1_as_of": "1 Jan 2027",
     "rho_events_growth": "−0.31",
     "p_events_growth": "0.45",

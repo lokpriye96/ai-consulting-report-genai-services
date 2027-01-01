@@ -71,7 +71,7 @@ New public sources (N1–N8) ─────────────▶ data/new
 ```
 
 - **No hand-typed numbers in the deck.** `src/build_deck.js` reads only `data/derived.json` and the cited new-source facts. `tests/test_derived.py` pins the headline numbers.
-- **Inputs:** Project 2 SQL results, analysis files and TCS AI disclosures; Project 1's <!--f:p1_events-->126<!--/f-->-event database (<!--f:p1_as_of-->1 Jan 2027<!--/f-->) (verified against source). Basis: latest quarter = calendar Q3 2026 (TCS Q2 FY27); run-rate = quarter × 4; USD.
+- **Inputs:** Project 2 SQL results, analysis files and TCS AI disclosures; Project 1's <!--f:p1_events-->128<!--/f-->-event database (<!--f:p1_as_of-->1 Jan 2027<!--/f-->) (verified against source). Basis: latest quarter = calendar Q3 2026 (TCS Q2 FY27); run-rate = quarter × 4; USD.
 - **Derived arithmetic:** TCS traditional services revenue = total revenue − AI services revenue. One-year growth = (AI × AI growth + traditional × traditional services growth) ÷ total.
 - **New sources (N1–N8),** all public, listed with URLs in [`data/new_sources.csv`](data/new_sources.csv): Reuters (via Outsource Accelerator) on outcome pricing, HFS Research on renegotiation, Everest Group (via Let's Data Science/Moneycontrol) on deflation, JM Financial (via Business Today) and Business Standard on TCS management views, Tata Group, Inc42 and People Matters on HyperVault.
 - **Native PowerPoint charts and tables,** so every chart can be edited in PowerPoint.
